@@ -23,6 +23,7 @@ With a streamlined interface and direct connection to your TubeArchivist server,
 <div style="display: flex; gap: 5px;">
   <a href="https://codeberg.org/wreckingbang/self.tube/releases/latest"><img height=50 alt="Get Self.Tube on Codeberg" src="docs/readme/download_codeberg.png"/></a>
   <a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://codeberg.org/wreckingbang/self.tube"><img height=50 alt="Add Self.Tube to Obtainium" src="docs/readme/download_obtainium.png"/></a>
+  <a href="https://apt.izzysoft.de/packages/com.wreckingbang.selftube"><img height=50 alt="Add Self.Tube to Obtainium" src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png"/></a>
 </div>
 
 ## Features
@@ -62,6 +63,9 @@ Thanks to everyone who has helped improve Self.Tube!
 - [@BlackZ](https://codeberg.org/BlackZ) - Polish Translations
 - [@Vistaus](https://codeberg.org/Vistaus) - Dutch Translations
 - [@gallegonovato](https://codeberg.org/gallegonovato) - Spanish Translations
+- [@it-lacks](https://codeberg.org/it-lacks) - Feature: Hold to Fast-Forward
+- [@mickkc](https://codeberg.org/mickkc) - Bug Fixes
+- [@ggtyler](https://codeberg.org/ggtyler) - Bug Fixes
 
 ## License
 
