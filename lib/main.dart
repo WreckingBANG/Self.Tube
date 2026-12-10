@@ -21,13 +21,9 @@ Future<void> main() async {
     HttpOverrides.global = AppHttpOverrides();
     VideoPlayerService.init();
     await DeviceService.init();
-    runApp(
-      const ProviderScope(
-        child: MyApp()
-      )
-    );
+    runApp(const ProviderScope(child: MyApp()));
     talker.info("App Started");
-  } catch (e, st){
+  } catch (e, st) {
     talker.handle(e, st, "App failed to start");
   }
 }
@@ -40,21 +36,30 @@ class MyApp extends StatelessWidget {
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) {
         return MaterialApp(
-          navigatorKey: AppRouter.navigatorKey, 
+          navigatorKey: AppRouter.navigatorKey,
           scaffoldMessengerKey: GlobalSnackbar.key,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           title: 'Self.Tube',
           theme: lightThemeFrom(
-            ThemeHelper.resolveColorScheme(isDark: false, dynamicScheme: lightDynamic),
+            ThemeHelper.resolveColorScheme(
+              isDark: false,
+              dynamicScheme: lightDynamic,
+            ),
           ),
           darkTheme: darkThemeFrom(
-            ThemeHelper.resolveColorScheme(isDark: true, dynamicScheme: darkDynamic),
+            ThemeHelper.resolveColorScheme(
+              isDark: true,
+              dynamicScheme: darkDynamic,
+            ),
           ),
           initialRoute: SettingsService.doneSetup == true
               ? AppRouter.startup
               : AppRouter.onboarding,
           onGenerateRoute: AppRouter.onGenerateRoute,
+          onGenerateInitialRoutes: (String initialRoute) => [
+            AppRouter.onGenerateRoute(RouteSettings(name: initialRoute)),
+          ],
         );
       },
     );
