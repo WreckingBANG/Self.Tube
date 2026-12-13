@@ -412,11 +412,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'En Android, el certificado debe estar en el almacén de certificados del dispositivo';
 
   @override
-  String get permissionLocalNetwork => 'Local Network Access';
+  String get permissionLocalNetwork => 'Acceso a la red local';
 
   @override
   String get permissionLocalNetworkDesc =>
-      'Android 17 requires permission for apps to access your local network. If your server is on your local network, allow this app to access it.';
+      'Android 17 requiere permiso para que las aplicaciones accedan a tu red local. Si tu servidor está en tu red local, permite que esta aplicación acceda a él.';
 
   @override
   String get sponsorblockEnable => 'Activar Sponsorblock';
