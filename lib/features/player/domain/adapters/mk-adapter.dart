@@ -43,7 +43,14 @@ class MediaKitAdapter implements MediaPlayer {
         }
       });
 
-    _videoController = VideoController(_player);
+    _videoController = VideoController(
+      _player,
+      configuration: VideoControllerConfiguration(
+        enableHardwareAcceleration: true,
+        hwdec: 'auto-safe',
+        vo: 'libmpv'
+      )
+    );
     _videoView = ValueListenableBuilder<BorderMode>(
       valueListenable: _borderModeNotifier,
       builder: (context, mode, _) {
