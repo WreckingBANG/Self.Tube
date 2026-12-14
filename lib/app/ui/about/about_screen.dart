@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 import 'package:Self.Tube/common/constants/urls.dart';
@@ -54,22 +55,26 @@ class AboutScreen extends StatelessWidget {
                     ListTile(
                       leading: const Icon(Icons.article),
                       title: Text(localizations.aboutLicense),
+                      trailing: Icon(Symbols.open_in_browser_rounded),
                       onTap: () => launchUrl(licenseUrl),
                     ),
                     ListTile(
                       leading: const Icon(Icons.privacy_tip_outlined),
                       title: Text(localizations.aboutPrivacyPolicy),
                       onTap: () => launchUrl(privacypolicyUrl),
+                      trailing: Icon(Symbols.open_in_browser_rounded),
                     ),
                     ListTile(
                       leading: const Icon(Icons.code),
                       title: Text(localizations.aboutSourceCode),
                       onTap: () => launchUrl(sourceCodeUrl),
+                      trailing: Icon(Symbols.open_in_browser_rounded),
                     ),
                     ListTile(
                       leading: const Icon(Icons.update),
                       title: Text(localizations.aboutReleases),
                       onTap: () => launchUrl(changelogUrl),
+                      trailing: Icon(Symbols.open_in_browser_rounded),
                     ),
                     ListTile(
                       leading: const Icon(Icons.bug_report),

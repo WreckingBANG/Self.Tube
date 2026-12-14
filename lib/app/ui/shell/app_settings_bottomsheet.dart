@@ -1,4 +1,5 @@
 import 'package:Self.Tube/app/navigation/app_navigation.dart';
+import 'package:Self.Tube/common/constants/urls.dart';
 import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/common/ui/widgets/containers/list_section_container.dart';
 import 'package:Self.Tube/common/ui/widgets/dialogs/confirmation_dialog.dart';
@@ -8,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:Self.Tube/common/ui/widgets/sheets/bottomsheet_template.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/material_symbols_icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 Future<void> showAppSettingsBottomSheet({
   required BuildContext context,
@@ -137,7 +140,14 @@ Future<void> showAppSettingsBottomSheet({
                           style: TextStyle(color: Theme.of(context).colorScheme.onError),   
                         ),
                         leading: Icon(Icons.error, color: Theme.of(context).colorScheme.onError),
-                        tileColor: Theme.of(context).colorScheme.error, 
+                        tileColor: Theme.of(context).colorScheme.error,
+                        onTap: () {
+                          launchUrl(Uri.parse("$taReleases/${UserSession.ping!.updateVersion}")); 
+                        },
+                        trailing: Icon(
+                          Symbols.open_in_browser_rounded,
+                          color: Theme.of(context).colorScheme.onError
+                        ),
                       ),
                   ],
                 )

@@ -21,3 +21,7 @@ final Uri codebergAccountUrl = Uri.parse(
 final Uri changelogUrl = Uri.parse(
   'https://codeberg.org/WreckingBANG/Self.Tube/releases'
 );
+
+final Uri taReleases = Uri.parse(
+  'https://github.com/tubearchivist/tubearchivist/releases/tag'
+);
