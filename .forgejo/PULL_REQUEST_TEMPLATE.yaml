@@ -1,0 +1,28 @@
+name: Pull-Request
+description: Create a Pull-Request
+body:
+
+  - type: textarea
+    id: pr-function
+    attributes:
+      label: What does this Pull-Request do?
+      description: Provide a short explanation of the changes
+    validations:
+      required: true
+
+  - type: input
+    id: pr-closes-issue
+    attributes:
+      label: Does this Pull-Request close a issue?
+      description: Provide the Issue Number, if applicable.
+    validations:
+      required: false
+
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: This Pull-Request has been made by a Human without AI help and therefore complies with the [AI-Policy](https://codeberg.org/WreckingBANG/Self.Tube/src/branch/main/AI_POLICY.md)
+          required: true
