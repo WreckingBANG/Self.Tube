@@ -29,27 +29,6 @@ class VideoPlayerFullscreenUI extends ConsumerStatefulWidget {
 }
 
 class _VideoPlayerFullscreenUIState extends ConsumerState<VideoPlayerFullscreenUI> {
-  bool _showFF = false;
-  String? _gestureMessage;
-  IconData? _gestureIcon;
-  Timer? _messageTimer;
-
-  void _showMessage(String message, IconData icon) {
-    setState(() {
-      _gestureMessage = message;
-      _gestureIcon = icon;
-    });
-
-    _messageTimer?.cancel();
-    _messageTimer = Timer(const Duration(seconds: 1), () {
-      if (mounted) {
-        setState(() {
-          _gestureMessage = null;
-          _gestureIcon = null;
-        });
-      }
-    });
-  }
 
   @override
   void initState() {
@@ -70,18 +49,18 @@ class _VideoPlayerFullscreenUIState extends ConsumerState<VideoPlayerFullscreenU
     }
   }
 
-  void _toggleFastForward(bool toggle) {
+  void _toggleFastForward(WidgetRef ref, bool toggle) {
     if (SettingsService.vpGestureFastForward != true) return;
     if (toggle) {
       HapticFeedback.heavyImpact();
     }
     if (!widget.player.isPlaying) return;
-    setState(() => _showFF = toggle);
+    ref.read(overlayProvider.notifier).setFF(toggle);
     widget.player.setPlaybackSpeed(
       toggle ? PlaybackSpeed.x2_0 : PlaybackSpeed.x1_0,
     );
   }
-
+  
   @override
   void dispose() {
     DeviceService.setFullScreen(false);
@@ -100,21 +79,24 @@ class _VideoPlayerFullscreenUIState extends ConsumerState<VideoPlayerFullscreenU
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: provider.toggleOverlay,
-        onLongPress: () => _toggleFastForward(true),
-        onLongPressEnd: (details) => _toggleFastForward(false),
+        onLongPress: () => _toggleFastForward(ref, true),
+        onLongPressEnd: (details) => _toggleFastForward(ref, false),
         child: Stack(
           children: [
             Center(child: widget.player.buildView()),
             Stack(
               children: [
-                GestureControlsOverlay(player: widget.player, fullscreen: true, onShowMessage: _showMessage),
-                if (_gestureMessage != null && _gestureIcon != null) ...[
+                GestureControlsOverlay(
+                  player: widget.player, 
+                  fullscreen: true, 
+                  onShowMessage: provider.setMessage, 
+                ),
+                if (overlay.gestureMessage != "" && overlay.gestureIcon != VideoOverlayState.emptyIcon)
                   GestureMessage(
-                    message: _gestureMessage!,
-                    icon: _gestureIcon!,
+                    message: overlay.gestureMessage,
+                    icon: overlay.gestureIcon,
                   ),
-                ],
-                if (overlay.isShown) ...[
+                if (overlay.isShown)
                   Stack(
                     children: [
                       TopControlsOverlay(player: widget.player, videoCreator: widget.videoCreator, videoTitle: widget.videoTitle),
@@ -124,8 +106,7 @@ class _VideoPlayerFullscreenUIState extends ConsumerState<VideoPlayerFullscreenU
                       BottomControlsOverlay(player: widget.player, fullscreen: true)
                     ],
                   ),
-                ],
-                if (_showFF) FastforwardOverlay(playbackSpeedText: "2x"),
+                if (overlay.showFF) FastforwardOverlay(playbackSpeedText: "2x"),
               ],
             )
           ],
