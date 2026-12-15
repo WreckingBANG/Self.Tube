@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
+import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:Self.Tube/features/player/ui/overlays/top_controls_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'video_player_ui_fullscreen.dart';
 import 'overlays/gesture_message.dart';
 import 'overlays/bottom_controls_overlay.dart';
@@ -11,7 +13,7 @@ import 'overlays/gesture_controls_overlay.dart';
 import 'overlays/center_controls_overlay.dart';
 import 'overlays/fastforward_overlay.dart';
 
-class VideoPlayerUI extends StatefulWidget {
+class VideoPlayerUI extends ConsumerStatefulWidget {
   final MediaPlayer player;
   final String videoTitle;
   final String videoCreator;
@@ -24,17 +26,15 @@ class VideoPlayerUI extends StatefulWidget {
   });
 
   @override
-  State<VideoPlayerUI> createState() => _VideoPlayerUIState();
+  ConsumerState<VideoPlayerUI> createState() => _VideoPlayerUIState();
 }
 
-class _VideoPlayerUIState extends State<VideoPlayerUI> {
+class _VideoPlayerUIState extends ConsumerState<VideoPlayerUI> {
   String? _gestureMessage;
   IconData? _gestureIcon;
   Timer? _messageTimer;
 
-  bool _showControls = false;
   bool _showFF = false;
-  Timer? _hideTimer;
 
   void _showMessage(String message, IconData icon) {
     setState(() {
@@ -49,27 +49,6 @@ class _VideoPlayerUIState extends State<VideoPlayerUI> {
         _gestureIcon = null;
       });
     });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _hideTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted) setState(() => _showControls = false);
-    });
-  }
-
-  void _toggleControls() {
-    if (_showControls) {
-      _hideTimer?.cancel();
-      setState(() => _showControls = false);
-    } else {
-      setState(() => _showControls = true);
-      _hideTimer?.cancel();
-      _hideTimer = Timer(const Duration(seconds: 3), () {
-        if (mounted) setState(() => _showControls = false);
-      });
-    }
   }
 
   Future<void> _toggleFastForward(bool toggle) async {
@@ -98,16 +77,19 @@ class _VideoPlayerUIState extends State<VideoPlayerUI> {
 
   @override
   void dispose() {
-    _hideTimer?.cancel();
     _messageTimer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    
+    final provider = ref.read(overlayProvider.notifier);
+    final overlay = ref.watch(overlayProvider);
+
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: _toggleControls,
+      onTap: provider.toggleOverlay,
       onLongPress: () => _toggleFastForward(true),
       onLongPressEnd: (details) => _toggleFastForward(false),
       child: Stack(
@@ -126,7 +108,7 @@ class _VideoPlayerUIState extends State<VideoPlayerUI> {
                   message: _gestureMessage!,
                   icon: _gestureIcon!,
                 ),
-              if (_showControls)
+              if (overlay.isShown)
                 Stack(
                   children: [
                     TopControlsOverlay(

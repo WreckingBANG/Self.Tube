@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'package:Self.Tube/common/utils/duration_formatter.dart';
+import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state.dart';
 import 'package:Self.Tube/features/player/domain/sponsorblock_service.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class BottomControlsOverlay extends StatefulWidget {
+class BottomControlsOverlay extends ConsumerStatefulWidget {
   final MediaPlayer player;
   final bool fullscreen;
   final VoidCallback? onOpenFullscreen;
@@ -17,10 +19,10 @@ class BottomControlsOverlay extends StatefulWidget {
   });
 
   @override
-  State<BottomControlsOverlay> createState() => _BottomControlsOverlayState();
+  ConsumerState<BottomControlsOverlay> createState() => _BottomControlsOverlayState();
 }
 
-class _BottomControlsOverlayState extends State<BottomControlsOverlay> {
+class _BottomControlsOverlayState extends ConsumerState<BottomControlsOverlay> {
   bool scrubbing = false;
   final sliderController = StreamController<Duration>.broadcast();
   Duration sliderpos = Duration();
@@ -38,6 +40,9 @@ class _BottomControlsOverlayState extends State<BottomControlsOverlay> {
 
   @override
   Widget build(BuildContext context) {
+    
+    final provider = ref.read(overlayProvider.notifier);
+
     return Align(
       alignment: Alignment.bottomCenter,
       child: Stack(
@@ -125,10 +130,12 @@ class _BottomControlsOverlayState extends State<BottomControlsOverlay> {
                                 max: widget.player.duration.inSeconds.toDouble(),
                                 value: sliderValue.inSeconds.toDouble(),
                                 onChanged: (value) {
+                                  provider.setScrubbing(true);
                                   scrubbing = true;
                                   sliderController.add(Duration(seconds: value.toInt()));
                                 },
                                 onChangeEnd: (value) {
+                                  provider.setScrubbing(false);
                                   scrubbing = false;
                                   widget.player.seek(Duration(seconds: value.toInt()));
                                 },
