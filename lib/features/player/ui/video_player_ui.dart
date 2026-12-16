@@ -63,7 +63,7 @@ class _VideoPlayerUIState extends ConsumerState<VideoPlayerUI> {
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: provider.toggleOverlay,
+      onTap: () => provider.toggleOverlay(false),
       onLongPress: () => _toggleFastForward(ref, true),
       onLongPressEnd: (details) => _toggleFastForward(ref, false),
       child: Stack(

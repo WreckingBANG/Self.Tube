@@ -78,7 +78,7 @@ class _VideoPlayerFullscreenUIState extends ConsumerState<VideoPlayerFullscreenU
       backgroundColor: Colors.black,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: provider.toggleOverlay,
+        onTap: () => provider.toggleOverlay(true),
         onLongPress: () => _toggleFastForward(ref, true),
         onLongPressEnd: (details) => _toggleFastForward(ref, false),
         child: Stack(

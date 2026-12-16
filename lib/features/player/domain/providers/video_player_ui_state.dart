@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:Self.Tube/common/data/services/device/device_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -55,12 +56,18 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
     );
   }
 
-  void toggleOverlay() {
+  void toggleOverlay(bool isFullscreen) {
     if (state.isShown) {
+      if (isFullscreen) {
+        DeviceService.showSystemUI(true);
+      }
       state = state.copyWith(
         isShown: false 
       );
     } else  {
+      if (isFullscreen) {
+        DeviceService.showSystemUI(false);
+      }
       state = state.copyWith(
         isShown: true 
       );
