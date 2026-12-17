@@ -48,6 +48,7 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
     
     ref.onDispose(() {
       _overlayTimer?.cancel();
+      _messageTimer?.cancel();
     });
     
     return VideoOverlayState(
@@ -71,15 +72,15 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
       state = state.copyWith(
         isShown: true 
       );
-      _startHideTimer(); 
+      _startHideTimer(isFullscreen); 
     }
   }
 
-  void setScrubbing(bool value) {
+  void setScrubbing(bool value, bool isFullscreen) {
     if (value) {
       _overlayTimer?.cancel();
     } else {
-      _startHideTimer();
+      _startHideTimer(isFullscreen);
     }
   }
 
@@ -97,10 +98,13 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
     ); 
   }
 
-  void _startHideTimer() {
+  void _startHideTimer(bool isFullscreen) {
     _overlayTimer?.cancel();
     _overlayTimer = Timer(const Duration(seconds: 3), () {
       if (!state.isScrubbing) {
+        if (isFullscreen) {
+          DeviceService.showSystemUI(true);
+        }
         state = state.copyWith(isShown: false);
       }
     });
