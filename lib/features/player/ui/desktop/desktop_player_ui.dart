@@ -42,16 +42,21 @@ class _DesktopPlayerUIState extends ConsumerState<DesktopPlayerUI> {
     );
   }
 
-  void _openFullscreen() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => VideoPlayerFullscreenUI(
-          player: widget.player,
-          videoCreator: widget.videoCreator,
-          videoTitle: widget.videoTitle,
+  Future<void> _openFullscreen(WidgetRef ref) async {
+    try {
+      ref.read(overlayProvider.notifier).setFullscreen(true); 
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => VideoPlayerFullscreenUI(
+            player: widget.player,
+            videoCreator: widget.videoCreator,
+            videoTitle: widget.videoTitle,
+          ),
         ),
-      ),
-    );
+      );
+    } finally {
+      ref.read(overlayProvider.notifier).setFullscreen(false); 
+    }
   }
 
   @override
@@ -62,7 +67,7 @@ class _DesktopPlayerUIState extends ConsumerState<DesktopPlayerUI> {
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => provider.toggleOverlay(false),
+      onTap: () => provider.toggleOverlay(),
       onLongPress: () => _toggleFastForward(ref, true),
       onLongPressEnd: (details) => _toggleFastForward(ref, false),
       child: Stack(
@@ -89,7 +94,7 @@ class _DesktopPlayerUIState extends ConsumerState<DesktopPlayerUI> {
                     BottomControlsOverlay(
                       player: widget.player, 
                       fullscreen: false,
-                      onOpenFullscreen: _openFullscreen,
+                      onOpenFullscreen: () => _openFullscreen(ref),
                     )
                   ],
                 ),

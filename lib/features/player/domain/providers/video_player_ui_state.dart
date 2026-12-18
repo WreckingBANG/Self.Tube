@@ -10,6 +10,7 @@ class VideoOverlayState {
   final bool isShown;
   final bool isScrubbing;
   final bool showFF;
+  final bool isFullscreen;
   final String gestureMessage;
   final IconData gestureIcon;
   
@@ -17,6 +18,7 @@ class VideoOverlayState {
     this.isShown = false,
     this.isScrubbing = false,
     this.showFF = false,
+    this.isFullscreen = false,
     this.gestureMessage = "",
     this.gestureIcon = emptyIcon
   });
@@ -25,6 +27,7 @@ class VideoOverlayState {
     bool? isShown, 
     bool? isScrubbing,
     bool? showFF,
+    bool? isFullscreen,
     String? gestureMessage,
     IconData? gestureIcon
   }) {
@@ -32,6 +35,7 @@ class VideoOverlayState {
       isShown: isShown ?? this.isShown,
       isScrubbing: isScrubbing ?? this.isScrubbing,
       showFF: showFF ?? this.showFF,
+      isFullscreen: isFullscreen ?? this.isFullscreen,
       gestureMessage: gestureMessage ?? this.gestureMessage,
       gestureIcon: gestureIcon ?? this.gestureIcon
     );
@@ -57,30 +61,30 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
     );
   }
 
-  void toggleOverlay(bool isFullscreen) {
+  void toggleOverlay() {
     if (state.isShown) {
-      if (isFullscreen) {
+      if (state.isFullscreen) {
         DeviceService.showSystemUI(true);
       }
       state = state.copyWith(
         isShown: false 
       );
     } else  {
-      if (isFullscreen) {
+      if (state.isFullscreen) {
         DeviceService.showSystemUI(false);
       }
       state = state.copyWith(
         isShown: true 
       );
-      _startHideTimer(isFullscreen); 
+      _startHideTimer(); 
     }
   }
 
-  void setScrubbing(bool value, bool isFullscreen) {
+  void setScrubbing(bool value) {
     if (value) {
       _overlayTimer?.cancel();
     } else {
-      _startHideTimer(isFullscreen);
+      _startHideTimer();
     }
   }
 
@@ -94,15 +98,22 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
 
   void setFF(bool value) {
     state = state.copyWith(
-      showFF: !state.showFF
+      showFF: value
     ); 
   }
 
-  void _startHideTimer(bool isFullscreen) {
+  void setFullscreen(bool value) {
+    print(value);
+    state = state.copyWith(
+      isFullscreen: value
+    ); 
+  }
+
+  void _startHideTimer() {
     _overlayTimer?.cancel();
     _overlayTimer = Timer(const Duration(seconds: 3), () {
       if (!state.isScrubbing) {
-        if (isFullscreen) {
+        if (state.isFullscreen) {
           DeviceService.showSystemUI(true);
         }
         state = state.copyWith(isShown: false);

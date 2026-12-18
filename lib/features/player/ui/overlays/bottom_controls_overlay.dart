@@ -130,12 +130,12 @@ class _BottomControlsOverlayState extends ConsumerState<BottomControlsOverlay> {
                                 max: widget.player.duration.inSeconds.toDouble(),
                                 value: sliderValue.inSeconds.toDouble(),
                                 onChanged: (value) {
-                                  provider.setScrubbing(true, widget.fullscreen);
+                                  provider.setScrubbing(true);
                                   scrubbing = true;
                                   sliderController.add(Duration(seconds: value.toInt()));
                                 },
                                 onChangeEnd: (value) {
-                                  provider.setScrubbing(false, widget.fullscreen);
+                                  provider.setScrubbing(false);
                                   scrubbing = false;
                                   widget.player.seek(Duration(seconds: value.toInt()));
                                 },

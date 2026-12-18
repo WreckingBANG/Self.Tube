@@ -50,7 +50,7 @@ class _MobilePlayerFullscreenState extends ConsumerState<MobilePlayerFullscreen>
       backgroundColor: Colors.black,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => provider.toggleOverlay(true),
+        onTap: () => provider.toggleOverlay(),
         onLongPress: () => _toggleFastForward(ref, true),
         onLongPressEnd: (details) => _toggleFastForward(ref, false),
         child: Stack(
