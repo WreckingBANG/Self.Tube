@@ -65,11 +65,11 @@ class _MobilePlayerFullscreenState extends ConsumerState<MobilePlayerFullscreen>
                     provider.setFullscreen(false);
                     Navigator.pop(context);
                   },
-                ),
-                GestureControlsOverlay(
-                  player: widget.player, 
-                  fullscreen: true, 
-                  onShowMessage: provider.setMessage, 
+                  child: GestureControlsOverlay(
+                    player: widget.player, 
+                    fullscreen: true, 
+                    onShowMessage: provider.setMessage, 
+                  ),
                 ),
                 if (overlay.gestureMessage != "" && overlay.gestureIcon != VideoOverlayState.emptyIcon)
                   GestureMessage(

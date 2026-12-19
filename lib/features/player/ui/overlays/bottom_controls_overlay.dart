@@ -45,6 +45,7 @@ class _BottomControlsOverlayState extends ConsumerState<BottomControlsOverlay> {
   Widget build(BuildContext context) {
     
     final provider = ref.read(overlayProvider.notifier);
+    final overlay = ref.watch(overlayProvider);
 
     return Align(
       alignment: Alignment.bottomCenter,
@@ -81,6 +82,7 @@ class _BottomControlsOverlayState extends ConsumerState<BottomControlsOverlay> {
                 builder: (context, snapshot) {
                   final sliderValue = snapshot.data ?? Duration.zero;
                   return SafeArea(
+                    bottom: !widget.isDesktop && overlay.isFullscreen,
                     child: Padding(
                       padding: const EdgeInsets.only(left: 12, right: 12, bottom: 2.5),
                       child: Column(
@@ -116,9 +118,9 @@ class _BottomControlsOverlayState extends ConsumerState<BottomControlsOverlay> {
                             ),
 
                           Padding(
-                            padding: widget.isDesktop
-                              ? EdgeInsets.only(bottom: 0)
-                              : EdgeInsets.only(bottom: 12),
+                            padding: !widget.isDesktop && !overlay.isFullscreen
+                              ? EdgeInsets.only(bottom: 10)
+                              : EdgeInsets.only(bottom: 0),
                             child: Stack(
                               children: [
                                 Padding(

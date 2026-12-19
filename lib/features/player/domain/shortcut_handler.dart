@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ShortcutHandler extends ConsumerStatefulWidget {
   final MediaPlayer player;
+  final Widget child;
   final VoidCallback? onFullscreen;
   final VoidCallback? onFullscreenQuit;
 
@@ -13,7 +14,8 @@ class ShortcutHandler extends ConsumerStatefulWidget {
     super.key,
     required this.player,
     this.onFullscreen,
-    this.onFullscreenQuit
+    this.onFullscreenQuit,
+    this.child = const SizedBox.shrink()
   });
   
   @override
@@ -24,7 +26,7 @@ class _ShortcutHandlerState extends ConsumerState<ShortcutHandler> {
   
   @override
   Widget build(BuildContext context) {
-    return SizedBox.shrink();
+    return widget.child;
   }
 
   @override

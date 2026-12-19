@@ -80,12 +80,12 @@ class _MobilePlayerUIState extends ConsumerState<MobilePlayerUI> {
               ShortcutHandler(
                 player: widget.player,
                 onFullscreen: () => _openFullscreen(ref),
-              ),
-              GestureControlsOverlay(
-                player: widget.player, 
-                fullscreen: false, 
-                onShowMessage: provider.setMessage, 
-                onOpenFullscreen: () => _openFullscreen(ref)
+                child: GestureControlsOverlay(
+                  player: widget.player, 
+                  fullscreen: false, 
+                  onShowMessage: provider.setMessage, 
+                  onOpenFullscreen: () => _openFullscreen(ref)
+                ),
               ),
               if (overlay.gestureMessage != "" && overlay.gestureIcon != VideoOverlayState.emptyIcon)
                 GestureMessage(
