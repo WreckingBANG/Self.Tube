@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 
 class CenterControlsOverlay extends StatefulWidget {
   final MediaPlayer player;
+  final bool isDesktop;
 
   const CenterControlsOverlay({
     super.key,
     required this.player,
+    this.isDesktop = false,
   });
 
   @override
@@ -25,47 +27,49 @@ class _CenterControlsOverlayState extends State<CenterControlsOverlay> {
     return Center(
       child: Stack(
         children: [
-          IgnorePointer(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  colors: [
-                    Colors.black.withValues(alpha: 0.2),
-                    Colors.transparent,
-                  ],
+          if (!widget.isDesktop)
+            IgnorePointer(
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    colors: [
+                      Colors.black.withValues(alpha: 0.2),
+                      Colors.transparent,
+                    ],
+                  ),
                 ),
-              ),
-            ), 
-          ),
+              ), 
+            ),
           Align(
             alignment: Alignment.center,
             child: Stack(
               alignment: Alignment.center,
               children: [
-                StreamBuilder(
-                  stream: widget.player.playingStream,
-                  initialData: widget.player.isPlaying, 
-                  builder: (context, snapshot) {
-                    final isP = snapshot.data ?? true;
-                    return IconButton(
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.transparent
-                        ), 
-                        color: Colors.white,
-                        iconSize: 64,
-                        icon: Icon(
-                          isP
-                            ? Icons.pause
-                            : Icons.play_arrow,
-                        ),
-                        onPressed: () {
-                          isP
-                            ? widget.player.pause()
-                            : widget.player.play();
-                        },
-                    );
-                  }
-                ),
+                if (!widget.isDesktop)
+                  StreamBuilder(
+                    stream: widget.player.playingStream,
+                    initialData: widget.player.isPlaying, 
+                    builder: (context, snapshot) {
+                      final isP = snapshot.data ?? true;
+                      return IconButton(
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.transparent
+                          ), 
+                          color: Colors.white,
+                          iconSize: 64,
+                          icon: Icon(
+                            isP
+                              ? Icons.pause
+                              : Icons.play_arrow,
+                          ),
+                          onPressed: () {
+                            isP
+                              ? widget.player.pause()
+                              : widget.player.play();
+                          },
+                      );
+                    }
+                  ),
                 StreamBuilder(
                   stream: widget.player.isBuffering,
                   initialData: false,

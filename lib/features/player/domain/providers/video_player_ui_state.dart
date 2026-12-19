@@ -80,6 +80,27 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
     }
   }
 
+  void showOverlay(bool value) {
+    if (value) {
+      if (state.isShown != value) {
+        if (state.isFullscreen) {
+          DeviceService.showSystemUI(false);
+        }
+        state = state.copyWith(
+          isShown: true 
+        );
+      }
+      _startHideTimer(); 
+    } else {
+      if (state.isFullscreen) {
+        DeviceService.showSystemUI(true);
+      }
+      state = state.copyWith(
+        isShown: false
+      );
+    }
+  }
+
   void setScrubbing(bool value) {
     if (value) {
       _overlayTimer?.cancel();
@@ -103,7 +124,6 @@ class OverlayNotifier extends Notifier<VideoOverlayState> {
   }
 
   void setFullscreen(bool value) {
-    print(value);
     state = state.copyWith(
       isFullscreen: value
     ); 

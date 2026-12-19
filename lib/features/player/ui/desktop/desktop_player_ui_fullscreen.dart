@@ -1,4 +1,3 @@
-import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:Self.Tube/features/player/ui/overlays/bottom_controls_overlay.dart';
@@ -7,7 +6,6 @@ import 'package:Self.Tube/features/player/ui/overlays/fastforward_overlay.dart';
 import 'package:Self.Tube/features/player/ui/overlays/gesture_message.dart';
 import 'package:Self.Tube/features/player/ui/overlays/top_controls_overlay.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class DesktopPlayerFullscreen extends ConsumerStatefulWidget {
@@ -27,18 +25,6 @@ class DesktopPlayerFullscreen extends ConsumerStatefulWidget {
 
 class _DesktopPlayerFullscreenState extends ConsumerState<DesktopPlayerFullscreen> {
 
-  void _toggleFastForward(WidgetRef ref, bool toggle) {
-    if (SettingsService.vpGestureFastForward != true) return;
-    if (toggle) {
-      HapticFeedback.heavyImpact();
-    }
-    if (!widget.player.isPlaying) return;
-    ref.read(overlayProvider.notifier).setFF(toggle);
-    widget.player.setPlaybackSpeed(
-      toggle ? PlaybackSpeed.x2_0 : PlaybackSpeed.x1_0,
-    );
-  }
-  
   @override
   Widget build(BuildContext context) {
     
@@ -47,11 +33,11 @@ class _DesktopPlayerFullscreenState extends ConsumerState<DesktopPlayerFullscree
 
     return Scaffold(
       backgroundColor: Colors.black,
-      body: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => provider.toggleOverlay(),
-        onLongPress: () => _toggleFastForward(ref, true),
-        onLongPressEnd: (details) => _toggleFastForward(ref, false),
+      body: MouseRegion(
+        cursor: (!overlay.isShown)
+          ? SystemMouseCursors.none
+          : SystemMouseCursors.basic,
+        onHover: (_) => provider.showOverlay(true),
         child: Stack(
           children: [
             Center(child: widget.player.buildView()),
@@ -65,10 +51,22 @@ class _DesktopPlayerFullscreenState extends ConsumerState<DesktopPlayerFullscree
                 if (overlay.isShown)
                   Stack(
                     children: [
-                      TopControlsOverlay(player: widget.player, videoCreator: widget.videoCreator, videoTitle: widget.videoTitle),
+                      TopControlsOverlay(
+                        player: widget.player, 
+                        videoCreator: widget.videoCreator, 
+                        videoTitle: widget.videoTitle,
+                        isDesktop: true,
+                      ),
                       Text("isDesktop"),
-                      CenterControlsOverlay(player: widget.player),
-                      BottomControlsOverlay(player: widget.player, fullscreen: true)
+                      CenterControlsOverlay(
+                        player: widget.player,
+                        isDesktop: true,
+                      ),
+                      BottomControlsOverlay(
+                        player: widget.player, 
+                        fullscreen: true,
+                        isDesktop: true,
+                      )
                     ],
                   ),
                 if (overlay.showFF) FastforwardOverlay(playbackSpeedText: "2x"),
