@@ -1,5 +1,6 @@
 import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state.dart';
+import 'package:Self.Tube/features/player/domain/shortcut_handler.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:Self.Tube/features/player/ui/overlays/bottom_controls_overlay.dart';
 import 'package:Self.Tube/features/player/ui/overlays/center_controls_overlay.dart';
@@ -58,6 +59,13 @@ class _MobilePlayerFullscreenState extends ConsumerState<MobilePlayerFullscreen>
             Center(child: widget.player.buildView()),
             Stack(
               children: [
+                ShortcutHandler(
+                  player: widget.player,
+                  onFullscreenQuit: () {
+                    provider.setFullscreen(false);
+                    Navigator.pop(context);
+                  },
+                ),
                 GestureControlsOverlay(
                   player: widget.player, 
                   fullscreen: true, 

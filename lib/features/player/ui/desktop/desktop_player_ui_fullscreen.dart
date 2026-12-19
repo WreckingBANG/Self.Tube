@@ -1,4 +1,5 @@
 import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state.dart';
+import 'package:Self.Tube/features/player/domain/shortcut_handler.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:Self.Tube/features/player/ui/overlays/bottom_controls_overlay.dart';
 import 'package:Self.Tube/features/player/ui/overlays/center_controls_overlay.dart';
@@ -40,6 +41,13 @@ class _DesktopPlayerFullscreenState extends ConsumerState<DesktopPlayerFullscree
         onHover: (_) => provider.showOverlay(true),
         child: Stack(
           children: [
+            ShortcutHandler(
+              player: widget.player,
+              onFullscreenQuit: () {
+                provider.setFullscreen(false);
+                Navigator.pop(context);
+              },
+            ),
             Center(child: widget.player.buildView()),
             Stack(
               children: [
