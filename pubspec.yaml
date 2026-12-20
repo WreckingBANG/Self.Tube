@@ -27,7 +27,7 @@ dependencies:
   wakelock_plus: ^1.4.0
   flutter_linkify: ^6.0.0
   flutter_secure_storage: ^11.0.0
-  window_manager: ^0.7.2
+  window_manager: ^0.5.1
   rxdart: ^0.28.0
   audio_service: ^0.18.18
   audio_service_mpris: ^0.2.0
