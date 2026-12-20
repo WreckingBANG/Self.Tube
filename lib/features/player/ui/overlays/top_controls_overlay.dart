@@ -7,12 +7,14 @@ class TopControlsOverlay extends StatefulWidget {
   final String videoTitle;
   final String videoCreator;
   final bool hideTitle;
+  final bool isDesktop;
 
   const TopControlsOverlay({
     super.key,
     required this.player,
     required this.videoCreator,
     required this.videoTitle,
+    this.isDesktop = false,
     this.hideTitle = false
   });
 
@@ -71,18 +73,19 @@ class _TopControlsOverlayState extends State<TopControlsOverlay> {
                           ],
                         ),
                       ),
-                  IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: Colors.transparent
-                    ), 
-                    onPressed: () {
-                      showVideoPlayerBottomSheet(context: context, player: widget.player);
-                    },
-                    icon: Icon(
-                      Icons.settings_outlined, 
-                      color: Colors.white,
+                  if (!widget.isDesktop)
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.transparent
+                      ), 
+                      onPressed: () {
+                        showVideoPlayerBottomSheet(context: context, player: widget.player);
+                      },
+                      icon: Icon(
+                        Icons.settings_outlined, 
+                        color: Colors.white,
+                      )
                     )
-                  )
                 ],
               )
             )

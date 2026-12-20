@@ -532,6 +532,30 @@ abstract class AppLocalizations {
   /// **'Advanced'**
   String get settingsVPAdvanded;
 
+  /// No description provided for @settingsVPOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Player-Overlay'**
+  String get settingsVPOverlay;
+
+  /// No description provided for @settingsVPOverlayDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Force Mobile or Desktop Player-Overlay'**
+  String get settingsVPOverlayDesc;
+
+  /// No description provided for @settingsVPOverlayMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get settingsVPOverlayMobile;
+
+  /// No description provided for @settingsVPOverlayDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop'**
+  String get settingsVPOverlayDesktop;
+
   /// No description provided for @settingsVPPlayerBackend.
   ///
   /// In en, this message translates to:

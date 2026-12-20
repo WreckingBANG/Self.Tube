@@ -3,18 +3,21 @@ import 'package:Self.Tube/common/utils/duration_formatter.dart';
 import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state.dart';
 import 'package:Self.Tube/features/player/domain/sponsorblock_service.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
+import 'package:Self.Tube/features/player/ui/sheets/video_player_bottomsheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class BottomControlsOverlay extends ConsumerStatefulWidget {
   final MediaPlayer player;
   final bool fullscreen;
+  final bool isDesktop;
   final VoidCallback? onOpenFullscreen;
 
   const BottomControlsOverlay({
     super.key,
     required this.player,
     required this.fullscreen,
+    this.isDesktop = false,
     this.onOpenFullscreen
   });
 
@@ -42,6 +45,7 @@ class _BottomControlsOverlayState extends ConsumerState<BottomControlsOverlay> {
   Widget build(BuildContext context) {
     
     final provider = ref.read(overlayProvider.notifier);
+    final overlay = ref.watch(overlayProvider);
 
     return Align(
       alignment: Alignment.bottomCenter,
@@ -66,92 +70,190 @@ class _BottomControlsOverlayState extends ConsumerState<BottomControlsOverlay> {
               ),
             ),
           ),
-          StreamBuilder<Duration>(
-            stream: sliderController.stream,
-            initialData: widget.player.position,
-            builder: (context, snapshot) {
-              final sliderValue = snapshot.data ?? Duration.zero;
-              return SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 12, right: 12, bottom: 2.5),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              
+              StreamBuilder<Duration>(
+                stream: sliderController.stream,
+                initialData: widget.player.position,
+                builder: (context, snapshot) {
+                  final sliderValue = snapshot.data ?? Duration.zero;
+                  return SafeArea(
+                    bottom: !widget.isDesktop && overlay.isFullscreen,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 12, right: 12, bottom: 2.5),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            "${formatDuration(sliderValue.inSeconds)} • ${formatDuration(widget.player.duration.inSeconds)}",
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                          widget.fullscreen
-                            ? IconButton(
-                                style: IconButton.styleFrom(
-                                  backgroundColor: Colors.transparent
-                                ), 
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                icon: const Icon(Icons.fullscreen_exit, color: Colors.white),
-                              )
-                            : IconButton(
-                                style: IconButton.styleFrom(
-                                  backgroundColor: Colors.transparent
-                                ), 
-                                onPressed: widget.onOpenFullscreen,
-                                icon: const Icon(Icons.fullscreen, color: Colors.white),
-                              ),
+                          
+                          if (!widget.isDesktop)
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "${formatDuration(sliderValue.inSeconds)} • ${formatDuration(widget.player.duration.inSeconds)}",
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                                widget.fullscreen
+                                  ? IconButton(
+                                      style: IconButton.styleFrom(
+                                        backgroundColor: Colors.transparent
+                                      ), 
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                      },
+                                      icon: const Icon(Icons.fullscreen_exit, color: Colors.white),
+                                    )
+                                  : IconButton(
+                                      style: IconButton.styleFrom(
+                                        backgroundColor: Colors.transparent
+                                      ), 
+                                      onPressed: widget.onOpenFullscreen,
+                                      icon: const Icon(Icons.fullscreen, color: Colors.white),
+                                    ),
+                              ],
+                            ),
+
+                          Padding(
+                            padding: !widget.isDesktop && !overlay.isFullscreen
+                              ? EdgeInsets.only(bottom: 10)
+                              : EdgeInsets.only(bottom: 0),
+                            child: Stack(
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.only(top: 1.25),
+                                  child: CustomPaint(
+                                    size: Size(MediaQuery.of(context).size.width,10),
+                                    painter: SliderPainter(
+                                      player: widget.player,
+                                      context: context
+                                    ),
+                                  ),
+                                ),
+                                SliderTheme(
+                                  data: SliderTheme.of(context).copyWith(
+                                    trackHeight: 10,
+                                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+                                    activeTrackColor: Colors.transparent,
+                                    inactiveTrackColor: Colors.transparent
+                                  ),
+                                  child: Slider(
+                                    padding: EdgeInsets.all(0),
+                                    min: 0,
+                                    max: widget.player.duration.inSeconds.toDouble(),
+                                    value: sliderValue.inSeconds.toDouble(),
+                                    onChanged: (value) {
+                                      provider.setScrubbing(true);
+                                      scrubbing = true;
+                                      sliderController.add(Duration(seconds: value.toInt()));
+                                    },
+                                    onChangeEnd: (value) {
+                                      provider.setScrubbing(false);
+                                      scrubbing = false;
+                                      widget.player.seek(Duration(seconds: value.toInt()));
+                                    },
+                                  ),
+                                ),
+                              ],
+                            )
+                          )
                         ],
                       ),
-                      Padding(
-                        padding: EdgeInsets.only(bottom: 12),
-                        child: Stack(
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.only(top: 1.25),
-                              child: CustomPaint(
-                                size: Size(MediaQuery.of(context).size.width,10),
-                                painter: SliderPainter(
-                                  player: widget.player,
-                                  context: context
-                                ),
+                    )
+                  );
+                }
+              ),
+              
+              if (widget.isDesktop)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        StreamBuilder(
+                          stream: widget.player.playingStream,
+                          initialData: widget.player.isPlaying,
+                          builder: (context, snapshot) {
+                            final isP = snapshot.data ?? true;
+                            return IconButton(
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.transparent
+                              ), 
+                              color: Colors.white,
+                              iconSize: 30,
+                              icon: Icon(
+                                isP
+                                  ? Icons.pause
+                                  : Icons.play_arrow,
                               ),
+                              onPressed: () {
+                                isP
+                                  ? widget.player.pause()
+                                  : widget.player.play();
+                              },
+                            );
+                          }
+                        ),
+                        
+                        StreamBuilder<Duration>(
+                          stream: sliderController.stream,
+                          initialData: widget.player.position,
+                          builder: (context, snapshot) {
+                            final sliderValue = snapshot.data ?? Duration.zero;
+                            return Text(
+                              "${formatDuration(sliderValue.inSeconds)} • ${formatDuration(widget.player.duration.inSeconds)}",
+                              style: const TextStyle(color: Colors.white),
+                            ); 
+                          }
+                        ),
+                      ]
+                    ),
+
+                    Row(
+                      children: [
+                        IconButton(
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.transparent
+                          ), 
+                          onPressed: () {
+                            showVideoPlayerBottomSheet(context: context, player: widget.player);
+                          },
+                          icon: Icon(
+                            Icons.settings_outlined, 
+                            color: Colors.white,
+                          )
+                        ),
+
+                        widget.fullscreen
+                          ? IconButton(
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.transparent
+                              ), 
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              icon: const Icon(Icons.fullscreen_exit, color: Colors.white),
+                            )
+                          : IconButton(
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.transparent
+                              ), 
+                              onPressed: widget.onOpenFullscreen,
+                              icon: const Icon(Icons.fullscreen, color: Colors.white),
                             ),
-                            SliderTheme(
-                              data: SliderTheme.of(context).copyWith(
-                                trackHeight: 10,
-                                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
-                                activeTrackColor: Colors.transparent,
-                                inactiveTrackColor: Colors.transparent
-                              ),
-                              child: Slider(
-                                padding: EdgeInsets.all(0),
-                                min: 0,
-                                max: widget.player.duration.inSeconds.toDouble(),
-                                value: sliderValue.inSeconds.toDouble(),
-                                onChanged: (value) {
-                                  provider.setScrubbing(true);
-                                  scrubbing = true;
-                                  sliderController.add(Duration(seconds: value.toInt()));
-                                },
-                                onChangeEnd: (value) {
-                                  provider.setScrubbing(false);
-                                  scrubbing = false;
-                                  widget.player.seek(Duration(seconds: value.toInt()));
-                                },
-                              ),
-                            ),
-                          ],
-                        )
-                      )
-                    ],
-                  ),
-                )
-              );
-            }
+
+                        SizedBox(width: 5)
+                      ],
+                    )
+                ],
+              )
+            ],
           )
         ],
-      ),
+      )
     );
   }
 }

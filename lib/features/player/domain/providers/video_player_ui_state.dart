@@ -1,36 +1,61 @@
 import 'dart:async';
 
+import 'package:Self.Tube/common/data/services/device/device_service.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class OverlayState {
+class VideoOverlayState {
+  static const IconData emptyIcon = IconData(0);
+
   final bool isShown;
   final bool isScrubbing;
+  final bool showFF;
+  final bool isFullscreen;
+  final String gestureMessage;
+  final IconData gestureIcon;
   
-  const OverlayState({
+  const VideoOverlayState({
     this.isShown = false,
-    this.isScrubbing = false
+    this.isScrubbing = false,
+    this.showFF = false,
+    this.isFullscreen = false,
+    this.gestureMessage = "",
+    this.gestureIcon = emptyIcon
   });
   
-  OverlayState copyWith({bool? isShown, bool? isScrubbing}) {
-    return OverlayState(
+  VideoOverlayState copyWith({
+    bool? isShown, 
+    bool? isScrubbing,
+    bool? showFF,
+    bool? isFullscreen,
+    String? gestureMessage,
+    IconData? gestureIcon
+  }) {
+    return VideoOverlayState(
       isShown: isShown ?? this.isShown,
-      isScrubbing: isScrubbing ?? this.isScrubbing
+      isScrubbing: isScrubbing ?? this.isScrubbing,
+      showFF: showFF ?? this.showFF,
+      isFullscreen: isFullscreen ?? this.isFullscreen,
+      gestureMessage: gestureMessage ?? this.gestureMessage,
+      gestureIcon: gestureIcon ?? this.gestureIcon
     );
   }
 }
 
 
-class OverlayNotifier extends Notifier<OverlayState> {
-  Timer? _hideTimer;
+class OverlayNotifier extends Notifier<VideoOverlayState> {
+  Timer? _overlayTimer;
+  Timer? _messageTimer;
   
   @override
-  OverlayState build() {
+  VideoOverlayState build() {
     
     ref.onDispose(() {
-      _hideTimer?.cancel();
+      _overlayTimer?.cancel();
+      _messageTimer?.cancel();
     });
     
-    return OverlayState(
+    return VideoOverlayState(
       isShown: false,
       isScrubbing: false
     );
@@ -38,10 +63,16 @@ class OverlayNotifier extends Notifier<OverlayState> {
 
   void toggleOverlay() {
     if (state.isShown) {
+      if (state.isFullscreen) {
+        DeviceService.showSystemUI(true);
+      }
       state = state.copyWith(
         isShown: false 
       );
     } else  {
+      if (state.isFullscreen) {
+        DeviceService.showSystemUI(false);
+      }
       state = state.copyWith(
         isShown: true 
       );
@@ -49,24 +80,78 @@ class OverlayNotifier extends Notifier<OverlayState> {
     }
   }
 
+  void showOverlay(bool value) {
+    if (value) {
+      if (state.isShown != value) {
+        if (state.isFullscreen) {
+          DeviceService.showSystemUI(false);
+        }
+        state = state.copyWith(
+          isShown: true 
+        );
+      }
+      _startHideTimer(); 
+    } else {
+      if (state.isFullscreen) {
+        DeviceService.showSystemUI(true);
+      }
+      state = state.copyWith(
+        isShown: false
+      );
+    }
+  }
+
   void setScrubbing(bool value) {
     if (value) {
-      _hideTimer?.cancel();
+      _overlayTimer?.cancel();
     } else {
       _startHideTimer();
     }
   }
 
+  void setMessage(String message, IconData icon) {
+    state = state.copyWith(
+      gestureMessage: message,
+      gestureIcon: icon,
+    );
+    _startMessageTimer();
+  }
+
+  void setFF(bool value) {
+    state = state.copyWith(
+      showFF: value
+    ); 
+  }
+
+  void setFullscreen(bool value) {
+    state = state.copyWith(
+      isFullscreen: value
+    ); 
+  }
+
   void _startHideTimer() {
-    _hideTimer?.cancel();
-    _hideTimer = Timer(const Duration(seconds: 3), () {
+    _overlayTimer?.cancel();
+    _overlayTimer = Timer(const Duration(seconds: 3), () {
       if (!state.isScrubbing) {
+        if (state.isFullscreen) {
+          DeviceService.showSystemUI(true);
+        }
         state = state.copyWith(isShown: false);
       }
     });
-  }    
+  }
+
+  void _startMessageTimer() {
+    _messageTimer?.cancel();
+    _messageTimer = Timer(const Duration(seconds: 1), () {
+      state = state.copyWith(
+        gestureMessage: "",
+        gestureIcon: VideoOverlayState.emptyIcon
+      );
+    });
+  }  
 }
 
-final overlayProvider = NotifierProvider.autoDispose<OverlayNotifier, OverlayState> (
+final overlayProvider = NotifierProvider.autoDispose<OverlayNotifier, VideoOverlayState> (
   OverlayNotifier.new,
 );

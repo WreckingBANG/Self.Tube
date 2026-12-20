@@ -17,6 +17,7 @@ class _PlayerSettingsScreenState extends State<PlayerSettingsScreen> {
   bool _vpGesturePinch = false;
   bool _vpGestureDoubleTap = false;
   bool _vpGestureFastForward = true;
+  int _vpOverlayType = 0;
   int _playerBackend = 0;
 
 
@@ -32,6 +33,7 @@ class _PlayerSettingsScreenState extends State<PlayerSettingsScreen> {
     _vpGesturePinch = SettingsService.vpGesturePinch ?? false;
     _vpGestureDoubleTap = SettingsService.vpGestureDoubleTap ?? false;
     _vpGestureFastForward = SettingsService.vpGestureFastForward ?? false;
+    _vpOverlayType = SettingsService.vpOverlayType ?? 0;
     _playerBackend = SettingsService.playerBackend ?? 0;
   }
 
@@ -41,6 +43,7 @@ class _PlayerSettingsScreenState extends State<PlayerSettingsScreen> {
     await SettingsService.setVPGesturePinch(_vpGesturePinch);
     await SettingsService.setVPGestureDoubleTap(_vpGestureDoubleTap);
     await SettingsService.setVPGestureFastForward(_vpGestureFastForward);
+    await SettingsService.setVPOverlayType(_vpOverlayType);
     await SettingsService.setPlayerBackend(_playerBackend);
   }
 
@@ -159,17 +162,16 @@ class _PlayerSettingsScreenState extends State<PlayerSettingsScreen> {
                 ),
               ],
             ),
-            if (Platform.isAndroid)
-              ListSectionContainer(
-                title: localizations.settingsVPAdvanded,
-                children: [
+            ListSectionContainer(
+              title: localizations.settingsVPAdvanded,
+              children: [
                 ListTile(
-                  title: Text(localizations.settingsVPPlayerBackend),
-                  leading: Icon(Icons.video_settings),
+                  title: Text(localizations.settingsVPOverlay),
+                  leading: Icon(Icons.ondemand_video),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(localizations.settingsVPPlayerBackendDesc),
+                      Text(localizations.settingsVPOverlayDesc),
                       SizedBox(
                         width: double.infinity,
                         child: SegmentedButton<int>(
@@ -185,17 +187,17 @@ class _PlayerSettingsScreenState extends State<PlayerSettingsScreen> {
                             ),
                             ButtonSegment(
                               value: 1, 
-                              label: Text("EXO")
+                              label: Text(localizations.settingsVPOverlayMobile)
                             ),
                             ButtonSegment(
                               value: 2,
-                              label: Text("MPV")
+                              label: Text(localizations.settingsVPOverlayDesktop)
                             )
                           ], 
-                          selected: {_playerBackend},
+                          selected: {_vpOverlayType},
                           onSelectionChanged: (value) {
                             setState(() {
-                              _playerBackend = value.first;
+                              _vpOverlayType = value.first;
                               _saveSettings();
                             });
                           },
@@ -203,9 +205,51 @@ class _PlayerSettingsScreenState extends State<PlayerSettingsScreen> {
                       ),
                     ]
                   )
-                )
+                ),
+                if (Platform.isAndroid)
+                  ListTile(
+                    title: Text(localizations.settingsVPPlayerBackend),
+                    leading: Icon(Icons.video_settings),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(localizations.settingsVPPlayerBackendDesc),
+                        SizedBox(
+                          width: double.infinity,
+                          child: SegmentedButton<int>(
+                            segments: [
+                              ButtonSegment(
+                                value: 0,
+                                label: Text(
+                                  localizations.settingsVPPlayerBackendDyn,
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                )
+                              ),
+                              ButtonSegment(
+                                value: 1, 
+                                label: Text("EXO")
+                              ),
+                              ButtonSegment(
+                                value: 2,
+                                label: Text("MPV")
+                              )
+                            ], 
+                            selected: {_playerBackend},
+                            onSelectionChanged: (value) {
+                              setState(() {
+                                _playerBackend = value.first;
+                                _saveSettings();
+                              });
+                            },
+                          )
+                        ),
+                      ]
+                    )
+                  )
               ]
-            )
+            ),
           ],
         ),
       )
