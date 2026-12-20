@@ -68,6 +68,7 @@ class VideoPlayerService {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
       constraints: const BoxConstraints.expand(),
