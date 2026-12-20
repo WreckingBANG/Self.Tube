@@ -35,6 +35,7 @@ class SettingsService {
   static const _vpGesturePinch = 'vpGesturePinch';
   static const _vpGestureDoubleTap = 'vpGestureDoubleTap';
   static const _vpGestureFastForward = 'vpGestureFastForward';
+  static const _vpOverlayType = 'vpOverlayType';
   static const _playerBackend = 'playerBackend';
 
   static const _disableRecommendations = 'disableRecommendations';
@@ -69,6 +70,7 @@ class SettingsService {
   static bool? vpGesturePinch;
   static bool? vpGestureDoubleTap;
   static bool? vpGestureFastForward;
+  static int? vpOverlayType;
   static int? playerBackend;
 
   static bool? disableRecommendations;
@@ -109,6 +111,7 @@ class SettingsService {
     vpGesturePinch = b(_vpGesturePinch, true);
     vpGestureDoubleTap = b(_vpGestureDoubleTap, true);
     vpGestureFastForward = b(_vpGestureFastForward, false);
+    vpOverlayType = i(_vpOverlayType, 0);
     playerBackend = i(_playerBackend, 0);
 
     disableRecommendations = b(_disableRecommendations);
@@ -240,6 +243,11 @@ class SettingsService {
   static Future<void> setVPGestureFastForward(bool value) async {
     await _persist(_vpGestureFastForward, value);
     vpGestureFastForward = value;
+  }
+
+  static Future<void> setVPOverlayType(int value) async {
+    await _persist(_vpOverlayType, value);
+    vpOverlayType = value;
   }
 
   static Future<void> setPlayerBackend(int value) async {

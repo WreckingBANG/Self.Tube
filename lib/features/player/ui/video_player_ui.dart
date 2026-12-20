@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:Self.Tube/features/player/ui/desktop/desktop_player_ui.dart';
 import 'package:Self.Tube/features/player/ui/mobile/mobile_player_ui.dart';
@@ -40,7 +41,7 @@ class _VideoPlayerUIState extends ConsumerState<VideoPlayerUI> {
           setState(() => isTouch = false);
         }
       },
-      child: isTouch
+      child: (isTouch && SettingsService.vpOverlayType == 0) || SettingsService.vpOverlayType == 1
           ? MobilePlayerUI(player: widget.player, videoTitle: widget.videoTitle, videoCreator: widget.videoCreator)
           : DesktopPlayerUI(player: widget.player, videoTitle: widget.videoTitle, videoCreator: widget.videoCreator),
     );

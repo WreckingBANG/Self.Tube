@@ -231,6 +231,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsVPAdvanded => 'Erweitert';
 
   @override
+  String get settingsVPOverlay => 'Player-Overlay';
+
+  @override
+  String get settingsVPOverlayDesc =>
+      'Erzwingen eines Smartphone or Desktop Player-Overlays';
+
+  @override
+  String get settingsVPOverlayMobile => 'Smartphone';
+
+  @override
+  String get settingsVPOverlayDesktop => 'Desktop';
+
+  @override
   String get settingsVPPlayerBackend => 'Player-Backend';
 
   @override
