@@ -80,7 +80,6 @@ class _MobilePlayerFullscreenState extends ConsumerState<MobilePlayerFullscreen>
                   Stack(
                     children: [
                       TopControlsOverlay(player: widget.player, videoCreator: widget.videoCreator, videoTitle: widget.videoTitle),
-                      Text("isMobile"),
                       CenterControlsOverlay(player: widget.player),
                       BottomControlsOverlay(player: widget.player, fullscreen: true)
                     ],

@@ -101,7 +101,6 @@ class _MobilePlayerUIState extends ConsumerState<MobilePlayerUI> {
                       videoTitle: widget.videoTitle,
                       hideTitle: true,
                     ),
-                    Text("isMobile"),
                     CenterControlsOverlay(player: widget.player),  
                     BottomControlsOverlay(
                       player: widget.player, 

@@ -65,7 +65,6 @@ class _DesktopPlayerFullscreenState extends ConsumerState<DesktopPlayerFullscree
                         videoTitle: widget.videoTitle,
                         isDesktop: true,
                       ),
-                      Text("isDesktop"),
                       CenterControlsOverlay(
                         player: widget.player,
                         isDesktop: true,
