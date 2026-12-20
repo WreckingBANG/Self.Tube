@@ -1176,18 +1176,17 @@
         "dest-filename": "material_ui-1.14.0.sha256"
     },
     {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/media_kit-1.2.6.tar.gz",
-        "sha256": "ae9e79597500c7ad6083a3c7b7b7544ddabfceacce7ae5c9709b0ec16a5d6643",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/media_kit-1.2.6"
+        "type": "git",
+        "url": "https://github.com/media-kit/media-kit.git",
+        "commit": "5c533691f0f1d75747b5cdad2456cc09de91ec9b",
+        "dest": ".pub-cache/git/media-kit-5c533691f0f1d75747b5cdad2456cc09de91ec9b"
     },
     {
-        "type": "inline",
-        "contents": "ae9e79597500c7ad6083a3c7b7b7544ddabfceacce7ae5c9709b0ec16a5d6643",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "media_kit-1.2.6.sha256"
+        "type": "shell",
+        "commands": [
+            "mkdir -p .pub-cache/git/cache/media-kit-3c73dacc02d8b2ec9b65db17e2865ca2a53f7c54",
+            "cp -rf .pub-cache/git/media-kit-5c533691f0f1d75747b5cdad2456cc09de91ec9b/.git/* .pub-cache/git/cache/media-kit-3c73dacc02d8b2ec9b65db17e2865ca2a53f7c54"
+        ]
     },
     {
         "type": "archive",
@@ -1272,20 +1271,6 @@
         "contents": "dff76da2778729ab650229e6b4ec6ec111eb5151431002cbd7ea304ff1f112ab",
         "dest": ".pub-cache/hosted-hashes/pub.dev",
         "dest-filename": "media_kit_libs_windows_video-1.0.11.sha256"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
-        "url": "https://pub.dev/api/archives/media_kit_video-2.0.1.tar.gz",
-        "sha256": "afaa509e7b7e0bf247557a3a740cde903a52c34ace9810f94500e127bd7b043d",
-        "strip-components": 0,
-        "dest": ".pub-cache/hosted/pub.dev/media_kit_video-2.0.1"
-    },
-    {
-        "type": "inline",
-        "contents": "afaa509e7b7e0bf247557a3a740cde903a52c34ace9810f94500e127bd7b043d",
-        "dest": ".pub-cache/hosted-hashes/pub.dev",
-        "dest-filename": "media_kit_video-2.0.1.sha256"
     },
     {
         "type": "archive",
