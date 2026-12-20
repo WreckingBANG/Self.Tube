@@ -94,5 +94,5 @@ modules:
         path: ../
       - type: git
         url: https://github.com/flutter/flutter.git
-        tag: 3.47.4
+        tag: 3.50.3
         dest: flutter
