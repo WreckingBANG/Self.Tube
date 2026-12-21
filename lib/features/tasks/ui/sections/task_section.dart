@@ -22,7 +22,7 @@ class TaskSection extends ConsumerWidget {
     final tasks = ref.watch(taskProvider);
     
     return tasks.when(
-      loading: () => Center(child: CircularProgressIndicator()),
+      loading: () => Center(child: LoadingIndicator()),
       error: (error, stack) => Center(child: Text(localizations.errorFailedToLoadData)),
       data: (tasks) {
         return Column(

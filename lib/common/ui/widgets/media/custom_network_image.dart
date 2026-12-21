@@ -28,7 +28,7 @@ class CustomNetworkImage extends StatelessWidget {
       httpHeaders: ApiHeaders.authHeaders(),
       fit: BoxFit.cover,
       memCacheWidth: memCacheWidth,
-      placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
+      placeholder: (context, url) => const Center(child: LoadingIndicator()),
       errorWidget: (context, url, error) => const Icon(Icons.error),
     );
   }

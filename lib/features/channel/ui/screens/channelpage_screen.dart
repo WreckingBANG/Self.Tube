@@ -31,7 +31,7 @@ class ChannelpageScreen extends ConsumerWidget{
     final query = "&channel=$channelId&order=desc&sort=published";
     
     return channel.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Center(child: LoadingIndicator()),
       error: (error, stack) => Center(child: Text(localizations.errorFailedToLoadData)),
       data: (channel) {
 

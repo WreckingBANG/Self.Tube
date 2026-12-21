@@ -29,7 +29,7 @@ class ChannelListSection extends ConsumerWidget {
     return channels.when(
       loading: () => const SliverToBoxAdapter(
         child: Center(
-          child: CircularProgressIndicator()
+          child: LoadingIndicator()
         ),
       ),
       error: (error, stack) => SliverToBoxAdapter(

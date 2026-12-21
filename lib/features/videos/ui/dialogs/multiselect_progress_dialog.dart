@@ -39,7 +39,7 @@ Future<void> ProgressDialog({
               children: [
                 Row(
                   children: [
-                    CircularProgressIndicator(
+                    LoadingIndicator(
                       value: progress.clamp(0.0, 1.0)
                     ),
                     SizedBox(width: 10),

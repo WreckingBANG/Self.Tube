@@ -10,6 +10,21 @@ ThemeData lightThemeFrom(colorScheme) {
     textTheme: ThemeData.light().textTheme.apply(
       fontFamily: 'Figtree-Medium'
     ),
+    textButtonTheme: const TextButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    filledButtonTheme: const FilledButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    elevatedButtonTheme: const ElevatedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    outlinedButtonTheme: const OutlinedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
         backgroundColor: Color.alphaBlend(
@@ -43,6 +58,21 @@ ThemeData darkThemeFrom(colorScheme) {
     fontFamily: 'Figtree',
     textTheme: ThemeData.dark().textTheme.apply(
       fontFamily: 'Figtree-Medium'
+    ),
+    textButtonTheme: const TextButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    filledButtonTheme: const FilledButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    elevatedButtonTheme: const ElevatedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    outlinedButtonTheme: const OutlinedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(

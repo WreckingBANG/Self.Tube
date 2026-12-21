@@ -97,7 +97,7 @@ class VideoPlayerAdapter implements MediaPlayer {
       future: _initialized, 
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return CircularProgressIndicator();
+          return LoadingIndicator();
         }
         return ValueListenableBuilder<BorderMode>(
           valueListenable: _borderModeNotifier,

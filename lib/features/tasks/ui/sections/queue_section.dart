@@ -24,7 +24,7 @@ class QueueSection extends ConsumerWidget {
     return queue.when(
       loading: () => const SliverToBoxAdapter(
         child: Center(
-          child: CircularProgressIndicator()
+          child: LoadingIndicator()
         ),
       ),
       error: (error, stack) => SliverToBoxAdapter(

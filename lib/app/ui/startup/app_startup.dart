@@ -44,7 +44,7 @@ class _AppStartupState extends ConsumerState<AppStartup> {
     final user = ref.watch(userSessionProvider);
 
     return user.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Center(child: LoadingIndicator()),
       error: (error, stack) => Center(child: Text("$error")),
       data: (isSuccess) {
 

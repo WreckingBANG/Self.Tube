@@ -24,7 +24,7 @@ class VideoListSimilarSection extends ConsumerWidget {
     final videos = ref.watch(videoListSimilarProvider(videoId));
 
     return videos.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Center(child: LoadingIndicator()),
       error: (error, stack) => EmptyErrorSection(),
       data: (videos) {
         

@@ -76,7 +76,7 @@ class _CenterControlsOverlayState extends State<CenterControlsOverlay> {
                   builder: (context, snapshot) {
                     final isB = snapshot.data ?? false;
                     return isB 
-                      ? CircularProgressIndicator()
+                      ? LoadingIndicator()
                       : SizedBox();
                   }
                 )

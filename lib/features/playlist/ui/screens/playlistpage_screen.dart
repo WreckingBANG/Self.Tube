@@ -27,7 +27,7 @@ class PlaylistpageScreen extends ConsumerWidget{
     final query = "&playlist=$playlistId";
   
     return playlist.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Center(child: LoadingIndicator()),
       error: (error, stack) => Center(child: Text(localizations.errorFailedToLoadData)),
       data: (playlist) {
 

@@ -56,7 +56,7 @@ class VideoListSection extends ConsumerWidget {
     return videos.when(
       loading: () => const SliverToBoxAdapter(
         child: Center(
-          child: CircularProgressIndicator()
+          child: LoadingIndicator()
         ),
       ),
       error: (error, stack) => SliverToBoxAdapter(

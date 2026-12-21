@@ -210,7 +210,7 @@ class _LoginSectionWidgetState extends State<LoginSectionWidget> with SingleTick
               ? SizedBox(
                   width: 20,
                   height: 20,
-                  child: CircularProgressIndicator(),
+                  child: LoadingIndicator(),
                 )
               : Text(_isLoggedIn ? "Logged in" : localizations.onboardingLogin),
         ),

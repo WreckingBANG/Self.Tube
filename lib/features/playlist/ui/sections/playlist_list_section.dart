@@ -29,7 +29,7 @@ class PlaylistListSection extends ConsumerWidget {
     return playlists.when(
       loading: () => const SliverToBoxAdapter(
         child: Center(
-          child: CircularProgressIndicator()
+          child: LoadingIndicator()
         ),
       ),
       error: (error, stack) => SliverToBoxAdapter(

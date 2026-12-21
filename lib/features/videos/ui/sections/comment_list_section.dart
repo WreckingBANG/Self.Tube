@@ -34,7 +34,7 @@ class _CommentListWidgetState extends State<CommentListWidget> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const SliverToBoxAdapter(
             child: Center(
-              child: CircularProgressIndicator()
+              child: LoadingIndicator()
             )
           );
         } else if (snapshot.hasError) {

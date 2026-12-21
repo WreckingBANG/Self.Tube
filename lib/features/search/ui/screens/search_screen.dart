@@ -66,7 +66,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             Divider(),
             Expanded(
               child: search.when(
-                loading: () => Center(child: CircularProgressIndicator()),
+                loading: () => Center(child: LoadingIndicator()),
                 error: (error, stack) => Center(child: Text(localizations.errorFailedToLoadData)),
                 data: (search) {
 
