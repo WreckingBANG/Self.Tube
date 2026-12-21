@@ -48,7 +48,6 @@ class MediaKitAdapter implements MediaPlayer {
       configuration: VideoControllerConfiguration(
         enableHardwareAcceleration: true,
         hwdec: 'auto-safe',
-        vo: 'libmpv'
       )
     );
     _videoView = ValueListenableBuilder<BorderMode>(
