@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:Self.Tube/common/ui/global_snackbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 import '../video_player_interface.dart';
 import 'package:Self.Tube/app/logging/talker.dart';

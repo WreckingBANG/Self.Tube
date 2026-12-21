@@ -1,6 +1,6 @@
 import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

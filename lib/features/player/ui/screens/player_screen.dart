@@ -1,6 +1,6 @@
 import 'package:Self.Tube/features/player/ui/screens/player_screen_large.dart';
 import 'package:Self.Tube/features/player/ui/screens/player_screen_small.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlayerScreen extends StatelessWidget{
   final video;

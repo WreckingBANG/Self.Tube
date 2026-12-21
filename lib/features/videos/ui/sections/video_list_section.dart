@@ -9,7 +9,7 @@ import 'package:Self.Tube/features/videos/ui/containers/continue_watching_list.d
 import 'package:Self.Tube/features/videos/ui/sheets/video_list_multiselect_sheet.dart';
 import 'package:Self.Tube/features/videos/ui/tiles/video_horizontal_tile.dart';
 import 'package:Self.Tube/features/videos/ui/tiles/video_list_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

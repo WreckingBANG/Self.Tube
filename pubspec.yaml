@@ -42,6 +42,7 @@ dependencies:
   flutter_m3shapes_extended: ^2.0.0
   permission_handler: ^13.0.2
   device_info_plus: ^13.3.0
+  material_ui: ^1.14.0
 
 dependency_overrides:
   media_kit:

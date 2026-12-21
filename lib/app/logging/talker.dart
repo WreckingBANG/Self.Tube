@@ -1,5 +1,5 @@
 import 'package:talker_flutter/talker_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final talker = TalkerFlutter.init(
   settings: TalkerSettings(

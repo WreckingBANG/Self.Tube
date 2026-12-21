@@ -1,5 +1,5 @@
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CenterControlsOverlay extends StatefulWidget {
   final MediaPlayer player;

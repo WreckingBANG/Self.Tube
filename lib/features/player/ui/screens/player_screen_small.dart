@@ -6,7 +6,7 @@ import 'package:Self.Tube/common/utils/datetime_formatter.dart';
 import 'package:Self.Tube/common/utils/number_formatter.dart';
 import 'package:Self.Tube/features/player/domain/video_player_service.dart';
 import 'package:Self.Tube/features/player/ui/sections/player_info_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 
 class PlayerScreenSmall extends StatefulWidget {

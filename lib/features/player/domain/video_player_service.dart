@@ -12,7 +12,7 @@ import 'package:Self.Tube/features/player/data/models/videoplayer_model.dart';
 import 'package:Self.Tube/features/player/domain/video_player_factory.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:Self.Tube/features/player/ui/video_player_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class VideoPlayerService {
   static MediaPlayer? _player;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FastforwardOverlay extends StatelessWidget {
   const FastforwardOverlay({super.key, required this.playbackSpeedText});

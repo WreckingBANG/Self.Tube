@@ -7,7 +7,7 @@ import 'package:Self.Tube/common/theme/theme.dart';
 import 'package:Self.Tube/common/theme/theme_helper.dart';
 import 'package:Self.Tube/common/ui/global_snackbar.dart';
 import 'package:Self.Tube/features/player/domain/video_player_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

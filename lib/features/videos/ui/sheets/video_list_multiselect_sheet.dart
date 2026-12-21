@@ -6,7 +6,7 @@ import 'package:Self.Tube/features/playlist/ui/dialogs/add_to_playlist_dialog.da
 import 'package:Self.Tube/features/videos/domain/selection_provider.dart';
 import 'package:Self.Tube/features/videos/ui/dialogs/multiselect_progress_dialog.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 

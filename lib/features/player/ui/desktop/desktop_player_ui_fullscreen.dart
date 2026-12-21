@@ -6,7 +6,7 @@ import 'package:Self.Tube/features/player/ui/overlays/center_controls_overlay.da
 import 'package:Self.Tube/features/player/ui/overlays/fastforward_overlay.dart';
 import 'package:Self.Tube/features/player/ui/overlays/gesture_message.dart';
 import 'package:Self.Tube/features/player/ui/overlays/top_controls_overlay.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class DesktopPlayerFullscreen extends ConsumerStatefulWidget {

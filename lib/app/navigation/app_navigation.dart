@@ -10,7 +10,7 @@ import 'package:Self.Tube/features/settings/ui/screens/distraction_settings.dart
 import 'package:Self.Tube/features/settings/ui/screens/overview_settings_screen.dart';
 import 'package:Self.Tube/features/settings/ui/screens/player_settings_screen.dart';
 import 'package:Self.Tube/features/settings/ui/screens/sponsorblock_settings_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/app/ui/shell/homecontainer_screen.dart';
 import 'package:Self.Tube/features/onboarding/ui/screens/privacypolicy_screen.dart';
 

@@ -9,7 +9,7 @@ import 'package:Self.Tube/common/utils/number_formatter.dart';
 import 'package:Self.Tube/features/player/domain/video_player_service.dart';
 import 'package:Self.Tube/features/videos/ui/sections/comment_list_section.dart';
 import 'package:Self.Tube/features/videos/ui/sections/video_list_similar_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 
 class PlayerScreenLarge extends StatefulWidget {

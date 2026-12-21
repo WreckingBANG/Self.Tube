@@ -1,7 +1,7 @@
 import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/common/ui/widgets/pagination/go_to_page_dialog.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 class PaginationButtons extends StatelessWidget {
