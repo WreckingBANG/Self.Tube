@@ -2,7 +2,7 @@ import 'package:Self.Tube/app/navigation/app_navigation.dart';
 import 'package:Self.Tube/common/ui/widgets/media/custom_network_image.dart';
 import 'package:Self.Tube/features/tasks/ui/sheets/queue_action_sheet.dart';
 import 'package:Self.Tube/common/utils/timeago_formatter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QueueListTile extends StatelessWidget {
   final dynamic video;

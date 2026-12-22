@@ -6,7 +6,7 @@ import 'package:Self.Tube/features/player/ui/tiles/mini_player_tile.dart';
 import 'package:Self.Tube/features/tasks/ui/screens/actions_screen.dart';
 import 'package:Self.Tube/features/channel/ui/screens/channels_screen.dart';
 import 'package:Self.Tube/features/playlist/ui/screens/playlists_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 
 class HomeContainer extends StatefulWidget {

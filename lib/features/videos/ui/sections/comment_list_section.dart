@@ -2,7 +2,7 @@ import 'package:Self.Tube/common/ui/widgets/sections/empty_error_section.dart';
 import 'package:Self.Tube/features/videos/data/api/comment_api.dart';
 import 'package:Self.Tube/features/videos/data/models/commentlist_model.dart';
 import 'package:Self.Tube/features/videos/ui/tiles/comment_list_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 
 
@@ -34,7 +34,7 @@ class _CommentListWidgetState extends State<CommentListWidget> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const SliverToBoxAdapter(
             child: Center(
-              child: CircularProgressIndicator()
+              child: LoadingIndicator()
             )
           );
         } else if (snapshot.hasError) {

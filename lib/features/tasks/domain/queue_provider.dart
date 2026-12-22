@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:Self.Tube/common/domain/pagination_mixin.dart';
 import 'package:Self.Tube/features/tasks/data/api/task_api.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class QueueNotifier extends AsyncNotifier<List?> with WidgetsBindingObserver, PaginationMixin{

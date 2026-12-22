@@ -3,7 +3,7 @@ import 'package:Self.Tube/features/playlist/domain/playlistlist_provider.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 import 'package:Self.Tube/features/playlist/ui/dialogs/add_playlist_dialog.dart';
 import 'package:Self.Tube/features/playlist/ui/sections/playlist_list_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class PlaylistsScreen extends ConsumerWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,6 +22,9 @@ class SelectableLinkText extends StatelessWidget {
   Widget build(BuildContext context) {
     return SelectableLinkify(
       text: text,
+      style: TextStyle(
+        color: Theme.of(context).colorScheme.onSurface
+      ),
       linkStyle: TextStyle(
         color: Theme.of(context).colorScheme.primary,
         decoration: TextDecoration.none

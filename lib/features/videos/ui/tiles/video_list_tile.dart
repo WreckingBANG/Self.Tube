@@ -7,7 +7,7 @@ import 'package:Self.Tube/common/utils/duration_formatter.dart';
 import 'package:Self.Tube/common/utils/number_formatter.dart';
 import 'package:Self.Tube/common/utils/timeago_formatter.dart';
 import 'package:Self.Tube/features/videos/domain/selection_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -6,7 +6,7 @@ import 'package:Self.Tube/common/data/services/permissions/permission_service.da
 import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/common/ui/widgets/sections/connection_error_section.dart';
 import 'package:Self.Tube/features/onboarding/domain/user_session_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -44,7 +44,7 @@ class _AppStartupState extends ConsumerState<AppStartup> {
     final user = ref.watch(userSessionProvider);
 
     return user.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Center(child: LoadingIndicator()),
       error: (error, stack) => Center(child: Text("$error")),
       data: (isSuccess) {
 

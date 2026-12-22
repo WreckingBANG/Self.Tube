@@ -3,7 +3,7 @@ import 'package:Self.Tube/features/tasks/data/api/task_api.dart';
 import 'package:Self.Tube/features/tasks/ui/dialogs/add_video_dialog.dart';
 import 'package:Self.Tube/features/tasks/ui/sections/queue_section.dart';
 import 'package:Self.Tube/features/tasks/ui/sections/task_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 
 class ActionsScreen extends StatelessWidget {

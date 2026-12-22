@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const Color fallbackSeedColor = Color(0xff1e766a);
 
@@ -9,6 +9,21 @@ ThemeData lightThemeFrom(colorScheme) {
     fontFamily: 'Figtree',
     textTheme: ThemeData.light().textTheme.apply(
       fontFamily: 'Figtree-Medium'
+    ),
+    textButtonTheme: const TextButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    filledButtonTheme: const FilledButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    elevatedButtonTheme: const ElevatedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    outlinedButtonTheme: const OutlinedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
@@ -43,6 +58,21 @@ ThemeData darkThemeFrom(colorScheme) {
     fontFamily: 'Figtree',
     textTheme: ThemeData.dark().textTheme.apply(
       fontFamily: 'Figtree-Medium'
+    ),
+    textButtonTheme: const TextButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    filledButtonTheme: const FilledButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    elevatedButtonTheme: const ElevatedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
+    outlinedButtonTheme: const OutlinedButtonThemeData(
+      variant: StyleVariant.material3Expressive,
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(

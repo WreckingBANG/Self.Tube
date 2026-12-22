@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/common/theme/theme.dart';
 import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 

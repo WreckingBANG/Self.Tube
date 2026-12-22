@@ -4,7 +4,7 @@ import 'package:Self.Tube/features/player/domain/providers/video_player_ui_state
 import 'package:Self.Tube/features/player/domain/sponsorblock_service.dart';
 import 'package:Self.Tube/features/player/domain/video_player_interface.dart';
 import 'package:Self.Tube/features/player/ui/sheets/video_player_bottomsheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class BottomControlsOverlay extends ConsumerStatefulWidget {

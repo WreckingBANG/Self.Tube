@@ -1,6 +1,6 @@
 import 'package:Self.Tube/common/ui/widgets/dialogs/confirmation_dialog.dart';
 import 'package:Self.Tube/features/tasks/data/api/task_api.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TaskListTile extends StatelessWidget {
   final dynamic task;

@@ -10,7 +10,7 @@ import 'package:Self.Tube/features/player/ui/overlays/gesture_controls_overlay.d
 import 'package:Self.Tube/features/player/ui/overlays/gesture_message.dart';
 import 'package:Self.Tube/features/player/ui/overlays/top_controls_overlay.dart';
 import 'package:Self.Tube/features/player/ui/video_player_ui_fullscreen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

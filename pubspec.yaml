@@ -5,7 +5,7 @@ version: 0.2.3+10
 
 environment:
   sdk: ^3.9.2
-  flutter: 3.47.4
+  flutter: 3.50.3
 
 dependencies:
   flutter:
@@ -18,7 +18,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.1.2
   share_plus: ^13.3.0
   dynamic_color: ^2.1.0
   url_launcher: ^6.3.2
@@ -42,6 +42,19 @@ dependencies:
   flutter_m3shapes_extended: ^2.0.0
   permission_handler: ^13.0.2
   device_info_plus: ^13.3.0
+  material_ui: ^1.14.0
+
+dependency_overrides:
+  media_kit:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      path: media_kit
+      ref: 5c533691f0f1d75747b5cdad2456cc09de91ec9b
+  media_kit_video:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      path: media_kit_video
+      ref: 5c533691f0f1d75747b5cdad2456cc09de91ec9b
 
 dev_dependencies:
   flutter_test:

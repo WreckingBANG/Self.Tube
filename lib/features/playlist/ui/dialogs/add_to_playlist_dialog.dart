@@ -1,6 +1,6 @@
 import 'package:Self.Tube/features/playlist/data/api/playlist_api.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AddToPlaylistDialog extends StatefulWidget {
   final String videoId;

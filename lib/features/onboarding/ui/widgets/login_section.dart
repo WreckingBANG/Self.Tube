@@ -4,7 +4,7 @@ import 'package:Self.Tube/common/data/services/permissions/permission_service.da
 import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/common/ui/widgets/containers/list_section_container.dart';
 import 'package:Self.Tube/features/onboarding/domain/controllers/auth_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -210,7 +210,7 @@ class _LoginSectionWidgetState extends State<LoginSectionWidget> with SingleTick
               ? SizedBox(
                   width: 20,
                   height: 20,
-                  child: CircularProgressIndicator(),
+                  child: LoadingIndicator(),
                 )
               : Text(_isLoggedIn ? "Logged in" : localizations.onboardingLogin),
         ),

@@ -2,7 +2,7 @@ import 'package:Self.Tube/common/data/services/settings/settings_service.dart';
 import 'package:Self.Tube/common/ui/widgets/containers/selectable_text.dart';
 import 'package:Self.Tube/features/videos/ui/sections/comment_list_section.dart';
 import 'package:Self.Tube/features/videos/ui/sections/video_list_similar_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlayerInfoSection extends StatefulWidget {
   final dynamic video;

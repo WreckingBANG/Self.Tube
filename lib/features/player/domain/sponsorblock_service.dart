@@ -3,7 +3,7 @@ import 'package:Self.Tube/common/ui/global_snackbar.dart';
 import 'package:Self.Tube/common/utils/duration_formatter.dart';
 import 'package:Self.Tube/features/player/domain/video_player_service.dart';
 import 'package:Self.Tube/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SponsorblockService  {
   static dynamic _video;
