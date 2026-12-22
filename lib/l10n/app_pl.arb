@@ -234,5 +234,9 @@
     "dialogPlaylistSelect": "Wibierz Playlist",
     "dialogPlaylistAdd": "Dodać",
     "permissionLocalNetwork": "Dostęp do sieci lokalnej",
-    "permissionLocalNetworkDesc": "Począwszy od Androida 17, aplikacje wymagają pozwolenia na dostęp do sieci lokalnej. Jeśli serwer znajduje się w sieci lokalnej, ta aplikacja wymaga pozwolenia."
+    "permissionLocalNetworkDesc": "Począwszy od Androida 17, aplikacje wymagają pozwolenia na dostęp do sieci lokalnej. Jeśli serwer znajduje się w sieci lokalnej, ta aplikacja wymaga pozwolenia.",
+    "settingsVPOverlay": "Nakładka odtwarzacza",
+    "settingsVPOverlayDesc": "Wymuszanie nakładki odtwarzacza na smartfonie lub komputerze",
+    "settingsVPOverlayMobile": "Smartfon",
+    "settingsVPOverlayDesktop": "Pulpit"
 }
