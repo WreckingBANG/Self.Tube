@@ -22,6 +22,9 @@ class SelectableLinkText extends StatelessWidget {
   Widget build(BuildContext context) {
     return SelectableLinkify(
       text: text,
+      style: TextStyle(
+        color: Theme.of(context).colorScheme.onSurface
+      ),
       linkStyle: TextStyle(
         color: Theme.of(context).colorScheme.primary,
         decoration: TextDecoration.none
