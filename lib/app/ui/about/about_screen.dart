@@ -36,7 +36,7 @@ class AboutScreen extends StatelessWidget {
                           localizations.appTitle,
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
-                        Text("${localizations.aboutVersion}: 0.2.3"),
+                        Text("${localizations.aboutVersion}: 0.3.0"),
                         Text("${localizations.aboutLicense}: AGPL-v3-or-Later"),
                         const SizedBox(height: 8),
                         GestureDetector(

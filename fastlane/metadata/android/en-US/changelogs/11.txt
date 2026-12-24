@@ -1,0 +1,15 @@
+Features:
+- Added desktop layout for player
+- Added keyboard shortcuts to player
+- Added option to manually choose desktop or mobile player layout
+- Migrated loading indicators and buttons to M3E
+
+Improvements:
+- Significantly improved player performance on Linux
+- Added open-in icons on actions that open a browser
+- Performance improvements in lists 
+
+Bug Fixes:
+- Fixed player overlay hiding while scrubbing
+- Fixed back press on home screen not quitting app
+- Fixed spacing for the player overlay
