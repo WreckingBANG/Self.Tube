@@ -231,16 +231,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsVPAdvanded => 'Rozszerzone';
 
   @override
-  String get settingsVPOverlay => 'Player-Overlay';
+  String get settingsVPOverlay => 'Nakładka odtwarzacza';
 
   @override
-  String get settingsVPOverlayDesc => 'Force Mobile or Desktop Player-Overlay';
+  String get settingsVPOverlayDesc =>
+      'Wymuszanie nakładki odtwarzacza na smartfonie lub komputerze';
 
   @override
-  String get settingsVPOverlayMobile => 'Mobile';
+  String get settingsVPOverlayMobile => 'Smartfon';
 
   @override
-  String get settingsVPOverlayDesktop => 'Desktop';
+  String get settingsVPOverlayDesktop => 'Pulpit';
 
   @override
   String get settingsVPPlayerBackend => 'Odtwarzacz-Backend';
