@@ -24,9 +24,9 @@ jobs:
             flatpak --version
             flatpak-builder --version
             flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-            flatpak install -y flathub org.freedesktop.Sdk//25.08
-            flatpak install -y flathub org.freedesktop.Platform//25.08
-            flatpak install -y flathub org.freedesktop.Sdk.Extension.llvm20//25.08
+            flatpak install -y flathub org.freedesktop.Sdk//26.08
+            flatpak install -y flathub org.freedesktop.Platform//26.08
+            flatpak install -y flathub org.freedesktop.Sdk.Extension.llvm22//26.08
           '
 
       - name: Build Flatpak
@@ -62,9 +62,9 @@ jobs:
             flatpak --version
             flatpak-builder --version
             flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-            flatpak install -y flathub org.freedesktop.Sdk//25.08
-            flatpak install -y flathub org.freedesktop.Platform//25.08
-            flatpak install -y flathub org.freedesktop.Sdk.Extension.llvm20//25.08
+            flatpak install -y flathub org.freedesktop.Sdk//26.08
+            flatpak install -y flathub org.freedesktop.Platform//26.08
+            flatpak install -y flathub org.freedesktop.Sdk.Extension.llvm22//26.08
           '
           
       - name: Build Flatpak
