@@ -493,14 +493,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.2"
-  group_button:
-    dependency: transitive
-    description:
-      name: group_button
-      sha256: "0610fcf28ed122bfb4b410fce161a390f7f2531d55d1d65c5375982001415940"
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.3.4"
   hooks:
     dependency: transitive
     description:
@@ -1320,26 +1312,26 @@ packages:
     dependency: "direct main"
     description:
       name: talker
-      sha256: "749e3fe1a2605e7a62f00a014fdfa994a65dff74972f19d9424c01b5823108f3"
+      sha256: "19f56a70951971dae9ec1444577109cb5f9f4d11b6640dee1db65b0b6304b57e"
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.2"
   talker_flutter:
     dependency: "direct main"
     description:
       name: talker_flutter
-      sha256: e573365691cc3249d682e2a2e0de535aabb4f164500d002612f3cf2e63b4c9cb
+      sha256: d5097c4b9659eefb11f367d829c155dbb9cdb7fc170f3181b539c84658296971
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.2"
   talker_logger:
     dependency: transitive
     description:
       name: talker_logger
-      sha256: "1317a1358b41d20ccb0b87e26be3cf1bbb4d4d215d4cc22e2068599d9292fe67"
+      sha256: ef38d9f9e163963bece0015de8d575d8457cfd8cd38879227c8cc07ec0960acf
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.2"
   term_glyph:
     dependency: transitive
     description:

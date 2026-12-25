@@ -36,8 +36,8 @@ dependencies:
   path_provider: ^2.1.5
   path: ^1.9.1
   flutter_riverpod: ^3.2.1
-  talker: ^5.1.17
-  talker_flutter: ^5.1.16
+  talker: ^5.4.2
+  talker_flutter: ^5.4.2
   material_symbols_icons: ^4.2928.1
   flutter_m3shapes_extended: ^2.0.0
   permission_handler: ^13.0.2
