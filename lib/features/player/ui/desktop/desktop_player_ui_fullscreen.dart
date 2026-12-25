@@ -41,6 +41,18 @@ class _DesktopPlayerFullscreenState extends ConsumerState<DesktopPlayerFullscree
         onHover: (_) => provider.showOverlay(true),
         child: Stack(
           children: [
+            IgnorePointer(
+              child: StreamBuilder(
+                stream: widget.player.isBuffering,
+                initialData: false,
+                builder: (context, snapshot) {
+                  final isB = snapshot.data ?? false;
+                  return isB 
+                    ? Center(child: LoadingIndicator())
+                    : SizedBox.shrink();
+                }
+              ),
+            ),
             ShortcutHandler(
               player: widget.player,
               onFullscreenQuit: () {

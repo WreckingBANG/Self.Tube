@@ -65,11 +65,28 @@ class _MobilePlayerFullscreenState extends ConsumerState<MobilePlayerFullscreen>
                     provider.setFullscreen(false);
                     Navigator.pop(context);
                   },
-                  child: GestureControlsOverlay(
-                    player: widget.player, 
-                    fullscreen: true, 
-                    onShowMessage: provider.setMessage, 
-                  ),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      IgnorePointer(
+                        child: StreamBuilder(
+                          stream: widget.player.isBuffering,
+                          initialData: false,
+                          builder: (context, snapshot) {
+                            final isB = snapshot.data ?? false;
+                            return isB 
+                              ? Center(child: LoadingIndicator())
+                              : SizedBox.shrink();
+                          }
+                        ),
+                      ),
+                      GestureControlsOverlay(
+                        player: widget.player, 
+                        fullscreen: true, 
+                        onShowMessage: provider.setMessage, 
+                      ),
+                    ]
+                  )
                 ),
                 if (overlay.gestureMessage != "" && overlay.gestureIcon != VideoOverlayState.emptyIcon)
                   GestureMessage(
@@ -79,9 +96,18 @@ class _MobilePlayerFullscreenState extends ConsumerState<MobilePlayerFullscreen>
                 if (overlay.isShown)
                   Stack(
                     children: [
-                      TopControlsOverlay(player: widget.player, videoCreator: widget.videoCreator, videoTitle: widget.videoTitle),
-                      CenterControlsOverlay(player: widget.player),
-                      BottomControlsOverlay(player: widget.player, fullscreen: true)
+                      TopControlsOverlay(
+                        player: widget.player, 
+                        videoCreator: widget.videoCreator, 
+                        videoTitle: widget.videoTitle
+                      ),
+                      CenterControlsOverlay(
+                        player: widget.player
+                      ),
+                      BottomControlsOverlay(
+                        player: widget.player, 
+                        fullscreen: true
+                      )
                     ],
                   ),
                 if (overlay.showFF) FastforwardOverlay(playbackSpeedText: "2x"),

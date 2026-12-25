@@ -70,16 +70,6 @@ class _CenterControlsOverlayState extends State<CenterControlsOverlay> {
                       );
                     }
                   ),
-                StreamBuilder(
-                  stream: widget.player.isBuffering,
-                  initialData: false,
-                  builder: (context, snapshot) {
-                    final isB = snapshot.data ?? false;
-                    return isB 
-                      ? LoadingIndicator()
-                      : SizedBox();
-                  }
-                )
               ],
             ) 
           )
