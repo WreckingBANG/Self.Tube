@@ -109,13 +109,16 @@ class VideoPlayerAdapter implements MediaPlayer {
             final size = _controller.value.size;
 
             return SizedBox.expand(
-              child: FittedBox(
-                fit: _mapBorderMode(mode),
-                child: SizedBox(
-                  width: size.width,
-                  height: size.height,
-                  child: VideoPlayer(_controller),
-                ),
+              child: ColoredBox(
+                color: Colors.black,
+                child: FittedBox(
+                  fit: _mapBorderMode(mode),
+                  child: SizedBox(
+                    width: size.width,
+                    height: size.height,
+                    child: VideoPlayer(_controller),
+                  ),
+                )
               ),
             );
           },
