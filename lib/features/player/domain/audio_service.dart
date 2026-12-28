@@ -10,6 +10,7 @@ class MediaSessionHandler extends BaseAudioHandler {
       config: const AudioServiceConfig(
         androidNotificationChannelId: 'com.wreckingbang.selftube.channel.audio',
         androidNotificationChannelName: 'Audio Playback',
+        androidNotificationIcon: 'drawable/ic_notification',
         androidStopForegroundOnPause: true,
       ),
     );
