@@ -18,6 +18,8 @@ With a streamlined interface and direct connection to your TubeArchivist server,
 [<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width=19% alt="Playlists">](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png)
 [<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width=19% alt="Tasks">](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png)
 
+</div>
+
 ## Download
 
 <div style="display: flex; gap: 5px;">
