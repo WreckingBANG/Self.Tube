@@ -18,11 +18,13 @@ With a streamlined interface and direct connection to your TubeArchivist server,
 [<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width=19% alt="Playlists">](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png)
 [<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width=19% alt="Tasks">](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png)
 
+</div>
+
 ## Download
 
 <div style="display: flex; gap: 5px;">
   <a href="https://codeberg.org/wreckingbang/self.tube/releases/latest"><img height=50 alt="Get Self.Tube on Codeberg" src="docs/readme/download_codeberg.png"/></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://codeberg.org/wreckingbang/self.tube"><img height=50 alt="Add Self.Tube to Obtainium" src="docs/readme/download_obtainium.png"/></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fcodeberg.org%2Fwreckingbang%2Fself.tube"><img height=50 alt="Add Self.Tube to Obtainium" src="docs/readme/download_obtainium.png"/></a>
   <a href="https://apt.izzysoft.de/packages/com.wreckingbang.selftube"><img height=50 alt="Add Self.Tube to Obtainium" src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png"/></a>
 </div>
 
