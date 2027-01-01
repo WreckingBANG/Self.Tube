@@ -62,10 +62,13 @@ class _ShortcutHandlerState extends ConsumerState<ShortcutHandler> {
           return false;
 
       }
+      
+      FocusManager.instance.primaryFocus?.unfocus();
+      return true;
+
     }
     
-    FocusManager.instance.primaryFocus?.unfocus();
-    return true;
+    return false;
   }
   
   @override
