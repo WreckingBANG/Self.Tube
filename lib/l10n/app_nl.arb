@@ -234,5 +234,9 @@
     "dialogPlaylistSelect": "Kies een afspeellijst",
     "dialogPlaylistAdd": "Toevoegen",
     "permissionLocalNetwork": "Lokale netwerktoegang",
-    "permissionLocalNetworkDesc": "Android 17 vereist dat apps toegang hebben tot je lokale netwerk. Als je server zich op je lokale netwerk bevindt, geef deze app dan toegang."
+    "permissionLocalNetworkDesc": "Android 17 vereist dat apps toegang hebben tot je lokale netwerk. Als je server zich op je lokale netwerk bevindt, geef deze app dan toegang.",
+    "settingsVPOverlay": "Speler-overlay",
+    "settingsVPOverlayDesc": "Dwing de mobiele of computerspeler af op de overlay",
+    "settingsVPOverlayMobile": "Mobiel",
+    "settingsVPOverlayDesktop": "Computer"
 }
