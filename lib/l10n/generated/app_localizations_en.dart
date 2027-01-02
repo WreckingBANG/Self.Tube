@@ -562,6 +562,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String weekAgo(Object count) {
+    return '$count week ago';
+  }
+
+  @override
+  String weeksAgo(Object count) {
+    return '$count weeks ago';
+  }
+
+  @override
+  String monthAgo(Object count) {
+    return '$count month ago';
+  }
+
+  @override
+  String monthsAgo(Object count) {
+    return '$count months ago';
+  }
+
+  @override
   String yearsAgo(Object count) {
     return '$count years ago';
   }

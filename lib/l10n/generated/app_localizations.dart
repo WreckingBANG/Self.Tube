@@ -1129,6 +1129,30 @@ abstract class AppLocalizations {
   /// **'{count} day ago'**
   String dayAgo(Object count);
 
+  /// No description provided for @weekAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} week ago'**
+  String weekAgo(Object count);
+
+  /// No description provided for @weeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} weeks ago'**
+  String weeksAgo(Object count);
+
+  /// No description provided for @monthAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} month ago'**
+  String monthAgo(Object count);
+
+  /// No description provided for @monthsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} months ago'**
+  String monthsAgo(Object count);
+
   /// No description provided for @yearsAgo.
   ///
   /// In en, this message translates to:

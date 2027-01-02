@@ -25,15 +25,26 @@ String formatTimeAgo(BuildContext context, String isoDateStr) {
     return count == 1
         ? localizations.hourAgo(count)
         : localizations.hoursAgo(count);
-  } else if (diff.inDays < 365) {
+  } else if (diff.inDays < 7) {
     final count = diff.inDays;
     return count == 1
         ? localizations.dayAgo(count)
         : localizations.daysAgo(count);
+  } else if (diff.inDays < 30) {
+    final count = (diff.inDays / 7).floor();
+    return count == 1
+        ? localizations.weekAgo(count)
+        : localizations.weeksAgo(count);
+  } else if (diff.inDays < 360) {
+    final count = (diff.inDays / 30).floor();
+    return count == 1
+        ? localizations.monthAgo(count)
+        : localizations.monthsAgo(count);
   } else {
     final count = (diff.inDays / 365).floor();
-    return count == 1
-        ? localizations.yearAgo(count)
-        : localizations.yearsAgo(count);
+    final yearCount = count < 1 ? 1 : count;
+    return yearCount == 1
+        ? localizations.yearAgo(yearCount)
+        : localizations.yearsAgo(yearCount);
   }
 }
