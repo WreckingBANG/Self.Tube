@@ -232,16 +232,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsVPAdvanded => 'Geavanceerd';
 
   @override
-  String get settingsVPOverlay => 'Player-Overlay';
+  String get settingsVPOverlay => 'Speler-overlay';
 
   @override
-  String get settingsVPOverlayDesc => 'Force Mobile or Desktop Player-Overlay';
+  String get settingsVPOverlayDesc =>
+      'Dwing de mobiele of computerspeler af op de overlay';
 
   @override
-  String get settingsVPOverlayMobile => 'Mobile';
+  String get settingsVPOverlayMobile => 'Mobiel';
 
   @override
-  String get settingsVPOverlayDesktop => 'Desktop';
+  String get settingsVPOverlayDesktop => 'Computer';
 
   @override
   String get settingsVPPlayerBackend => 'Backend van speler';
